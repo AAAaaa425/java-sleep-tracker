@@ -16,7 +16,8 @@ public final class ChronotypeAnalysis implements SleepAnalysisFunction {
     @Override
     public SleepAnalysisResult<Chronotype> apply(List<SleepingSession> sessions) {
 
-        Map<Chronotype, Long> counts = sessions.stream().filter(NightUtils::isNightSession).map(this::classify).collect(Collectors.groupingBy(chronotype
+        Map<Chronotype, Long> counts = sessions.stream().filter(NightUtils::isNightSession).map(this::classify)
+                .collect(Collectors.groupingBy(chronotype
                 -> chronotype, () -> new EnumMap<>(Chronotype.class), Collectors.counting()));
 
         long owls = counts.getOrDefault(Chronotype.OWL, 0L);

@@ -1,7 +1,5 @@
 package ru.yandex.practicum.sleeptracker;
 
-import java.util.Objects;
-
 public final class SleepAnalysisResult<T> {
 
     private final String description;

@@ -18,21 +18,13 @@ public final class SleepLogReader {
     public List<SleepingSession> readResource(String resourceName)
             throws IOException {
 
-        InputStream inputStream =
-                SleepLogReader.class.getResourceAsStream(resourceName);
+        InputStream inputStream = SleepLogReader.class.getResourceAsStream(resourceName);
 
         if (inputStream == null) {
-            throw new IOException(
-                    "Файл не найден: " + resourceName
-            );
+            throw new IOException("Файл не найден: " + resourceName);
         }
 
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(
-                        inputStream,
-                        StandardCharsets.UTF_8
-                )
-        )) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
             return reader.lines()
                     .filter(line -> !line.isBlank())
                     .map(this::parseLine)
@@ -45,38 +37,20 @@ public final class SleepLogReader {
         String[] parts = line.split(";", -1);
 
         if (parts.length != 3) {
-            throw new IllegalArgumentException(
-                    "Некорректная запись в логе: " + line
-            );
+            throw new IllegalArgumentException("Некорректная запись в логе: " + line);
         }
 
         try {
-            LocalDateTime sleepStart =
-                    LocalDateTime.parse(
-                            parts[0].trim(),
-                            DATE_TIME_FORMATTER
-                    );
+            LocalDateTime sleepStart = LocalDateTime.parse(parts[0].trim(), DATE_TIME_FORMATTER);
 
-            LocalDateTime wakeUp =
-                    LocalDateTime.parse(
-                            parts[1].trim(),
-                            DATE_TIME_FORMATTER
-                    );
+            LocalDateTime wakeUp = LocalDateTime.parse(parts[1].trim(), DATE_TIME_FORMATTER);
 
-            SleepQuality quality =
-                    SleepQuality.fromString(parts[2]);
+            SleepQuality quality = SleepQuality.fromString(parts[2]);
 
-            return new SleepingSession(
-                    sleepStart,
-                    wakeUp,
-                    quality
-            );
+            return new SleepingSession(sleepStart, wakeUp, quality);
 
         } catch (RuntimeException exception) {
-            throw new IllegalArgumentException(
-                    "Не удалось прочитать запись: " + line,
-                    exception
-            );
+            throw new IllegalArgumentException("Не удалось прочитать запись: " + line, exception);
         }
     }
 }

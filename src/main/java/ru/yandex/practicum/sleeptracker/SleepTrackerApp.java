@@ -21,24 +21,14 @@ public class SleepTrackerApp {
     public static void main(String[] args) {
 
         try {
-            List<SleepingSession> sessions =
-                    new SleepLogReader().readResource(LOG_FILE);
+            List<SleepingSession> sessions = new SleepLogReader().readResource(LOG_FILE);
 
-            ANALYSIS_FUNCTIONS.stream()
-                    .map(function -> function.apply(sessions))
-                    .forEach(result ->
-                            System.out.println(
-                                    result.getDescription()
-                                            + ": "
-                                            + result.getValue()
-                            )
-                    );
+            ANALYSIS_FUNCTIONS.stream().map(function
+                    -> function.apply(sessions)).forEach(result
+                    -> System.out.println(result.getDescription() + ": " + result.getValue()));
 
         } catch (IOException | RuntimeException exception) {
-            System.out.println(
-                    "Не удалось обработать лог сна: "
-                            + exception.getMessage()
-            );
+            System.out.println("Не удалось обработать лог сна: " + exception.getMessage());
         }
     }
 }

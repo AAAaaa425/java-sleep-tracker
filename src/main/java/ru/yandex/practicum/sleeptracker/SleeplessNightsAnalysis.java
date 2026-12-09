@@ -18,7 +18,6 @@ public final class SleeplessNightsAnalysis implements SleepAnalysisFunction {
 
         SleepingSession firstSession = sessions.get(0);
         SleepingSession lastSession = sessions.get(sessions.size() - 1);
-
         LocalDate firstNight = firstSession.getSleepStart().toLocalDate();
 
         if (firstSession.getSleepStart().toLocalTime().isAfter(NOON)) {
@@ -26,7 +25,6 @@ public final class SleeplessNightsAnalysis implements SleepAnalysisFunction {
         }
 
         LocalDate endExclusive = lastSession.getWakeUp().toLocalDate().plusDays(1);
-
         long possibleNights = ChronoUnit.DAYS.between(firstNight, endExclusive);
 
         if (possibleNights <= 0) {
